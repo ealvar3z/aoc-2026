@@ -1,0 +1,27 @@
+awk '
+	{ sub(/\r$/, "") }
+	NF { count[$1]++ }
+	END {
+		for (id in count)
+			print count[id], id
+	}
+' |
+	sort -nr |
+	awk '
+		BEGIN { p1 = 1 }
+		{
+			rank = NR
+			id = $2
+
+			if (rank <= 3)
+				p1 *= id
+
+			a = b
+			b = c
+			c = id
+		}
+		END {
+			printf "Part 1: %.0f\n", p1
+			printf "Part 2: %.0f\n", a*b*c
+		}
+	'
