@@ -1,11 +1,11 @@
 DAY=01
 INPUT=$DAY/input.txt
 
-CTARG=$DAY/main
-GTARG=$DAY/main-go
-OFILES=$DAY/main.o
+CTARG=$DAY/a.out
+GTARG=$DAY/b.out
+OFILES=$DAY/main.o lib/utils.o
 
-GO=go
+GO=/opt/homebrew/bin/go
 MKSHELL=/bin/sh
 PATH=$PLAN9/bin:/usr/bin:/bin
 
