@@ -7,7 +7,11 @@ OFILES=$DAY/main.o lib/utils.o
 
 GO=/opt/homebrew/bin/go
 MKSHELL=/bin/sh
-PATH=$PLAN9/bin:/usr/bin:/bin
+PATH=$PLAN9/bin:/opt/homebrew/bin:/usr/bin:/bin
+
+OCAMLOPT=opam exec --switch=oxcaml -- ocamlopt
+OXTARG=$DAY/main-ox
+OXSRC=$DAY/main.ml
 
 all:V: $CTARG $GTARG
 
@@ -44,5 +48,14 @@ run:V: $CTARG $GTARG
 sample:V:
     $PLAN9/bin/rc ./$DAY/main.rc < $DAY/sample.txt
 
+$OXTARG: $OXSRC
+	$OCAMLOPT -O3 -o $target $prereq
+
+run-ox:V: $OXTARG
+	./$OXTARG < $INPUT
+
+sample-ox:V: $OXTARG
+	./$OXTARG < $DAY/sample.txt
+
 clean:V:
-    rm -f $CTARG $GTARG $OFILES
+    rm -f $CTARG $GTARG $OFILES $OXTARG $DAY/*.cmx $DAY/*.cmi $DAY/*.o
