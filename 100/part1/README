@@ -1,0 +1,9 @@
+awk -f part1/grid.awk input.txt |
+gvpr -c -f part1/source.gvpr |
+dijkstra source |
+gvpr -f part1/distance.gvpr |
+awk -f part1/sum.awk |
+sort -n |
+cut -d ' ' -f2 |
+paste -sd '*' - |
+bc
