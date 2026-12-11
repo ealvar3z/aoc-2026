@@ -1,0 +1,13 @@
+// artificial source node to compute dijsktra all at once
+BEG_G {
+	node_t source;
+	source = node($G, "source");
+}
+
+// link the src to every bot
+N[kind == "@"] {
+	edge_t link;
+	link = edge(source, $, "");
+	link.len = "1";
+}
+

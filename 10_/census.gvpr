@@ -1,0 +1,17 @@
+BEG_G {
+	int robots, shelters;
+	robots = 0;
+	shelters = 0;
+}
+
+N[kind == "@"] {
+	robots++;
+}
+
+N[kind == "S"] {
+	shelters++;
+}
+
+END_G {
+	printf("%s %d %d\n", $G.name, robots, shelters);
+}

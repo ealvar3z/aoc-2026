@@ -1,0 +1,6 @@
+N[kind == "S"] {
+	printf("%s %s %.0f\n",
+		$.region,
+		$.name,
+		(float)$.dist - 1);
+}
